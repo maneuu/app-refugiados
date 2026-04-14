@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Cadastro de Refugiados</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main class="container auth-page">
+    <section class="card">
+      <h1>Cadastro de Refugiados</h1>
+      <p class="subtitle">Acesse com seu email e senha.</p>
+
+      <form class="form" id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="seuemail@exemplo.com" required>
+
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" placeholder="Digite sua senha" required>
+
+        <button type="submit" class="btn primary">Entrar</button>
+      </form>
+
+      <button type="button" class="btn secondary" id="btnCriarConta">Criar conta</button>
+    </section>
+  </main>
+
+  <!-- Modal de Cadastro -->
+  <div id="modal-cadastro" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="titulo-cadastro">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button type="button" class="modal-close" id="btnFecharModal">✕</button>
+      <h2 id="titulo-cadastro">Criar conta</h2>
+      <form class="form" id="cadastroForm">
+        <label for="email-cadastro">Email</label>
+        <input id="email-cadastro" name="email" type="email" placeholder="seuemail@exemplo.com" required>
+
+        <label for="senha-cadastro">Senha</label>
+        <input id="senha-cadastro" name="senha" type="password" placeholder="Crie uma senha" required>
+        <div class="password-strength" id="indicadorForca">
+          <span id="textoForca">Força: Fraca</span>
+        </div>
+
+        <label for="confirmar-senha-cadastro">Confirmar Senha</label>
+        <input id="confirmar-senha-cadastro" name="confirmarSenha" type="password" placeholder="Confirme sua senha" required>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Cadastrar</button>
+          <button type="button" class="btn secondary" id="btnFecharModal2">Fechar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/validacao.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+
+</html>
